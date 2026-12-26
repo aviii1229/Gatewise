@@ -1,0 +1,17 @@
+PRAGMA foreign_keys=ON;
+PRAGMA secure_delete=ON;
+PRAGMA temp_store=MEMORY;
+CREATE TABLE IF NOT EXISTS config(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS auth(token TEXT PRIMARY KEY, actor TEXT, expires REAL);
+CREATE TABLE IF NOT EXISTS shifts(id INTEGER PRIMARY KEY, start REAL, stop REAL, closed REAL, opening INTEGER, zone TEXT);
+CREATE UNIQUE INDEX IF NOT EXISTS single_active ON shifts((1)) WHERE closed IS NULL;
+CREATE TABLE IF NOT EXISTS people(shift INTEGER REFERENCES shifts ON DELETE CASCADE, pid TEXT, photo BLOB, embedding BLOB, PRIMARY KEY(shift,pid));
+CREATE TABLE IF NOT EXISTS visits(id INTEGER PRIMARY KEY, shift INTEGER, pid TEXT, entered REAL NOT NULL, exited REAL CHECK(exited>=entered), origin TEXT, finish TEXT, entry_score REAL, exit_score REAL, FOREIGN KEY(shift,pid) REFERENCES people ON DELETE CASCADE);
+CREATE UNIQUE INDEX IF NOT EXISTS one_active ON visits(shift,pid) WHERE exited IS NULL;
+CREATE INDEX IF NOT EXISTS history ON visits(shift,pid,entered);
+CREATE TABLE IF NOT EXISTS alerts(id INTEGER PRIMARY KEY AUTOINCREMENT, shift INTEGER REFERENCES shifts ON DELETE CASCADE, pid TEXT, reason TEXT, direction TEXT, at REAL, score REAL, photo BLOB, resolved TEXT, last_entry REAL, last_exit REAL, confirmed REAL, status TEXT);
+CREATE INDEX IF NOT EXISTS pending ON alerts(shift,resolved);
+CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY AUTOINCREMENT,shift INTEGER REFERENCES shifts ON DELETE CASCADE, kind TEXT, summary TEXT, pdf BLOB, csv BLOB, UNIQUE(shift,kind));
+CREATE TABLE IF NOT EXISTS deliveries(report INTEGER REFERENCES reports ON DELETE CASCADE, channel TEXT, state TEXT, attempts INTEGER DEFAULT 0, next REAL DEFAULT 0, receipt TEXT, error TEXT, token TEXT, expires REAL, delivered REAL, message TEXT, PRIMARY KEY(report,channel));
+CREATE TABLE IF NOT EXISTS audit(at REAL, actor TEXT, action TEXT);
+CREATE TABLE IF NOT EXISTS seen(shift INTEGER REFERENCES shifts ON DELETE CASCADE, event TEXT, PRIMARY KEY(shift,event));

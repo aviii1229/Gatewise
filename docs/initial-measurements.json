@@ -1,0 +1,73 @@
+{
+  "python": "3.12.14",
+  "opencv": "4.14.0",
+  "machine": "x86_64",
+  "cpu_threads": 2,
+  "foreground_iou50": {
+    "hits": 4,
+    "expected": 4,
+    "predicted": 4
+  },
+  "same_image_reencoding": {
+    "accepted_correct": 16,
+    "probes": 16,
+    "genuine_pairs": 16,
+    "above_threshold_impostors": 6,
+    "impostor_pairs": 240
+  },
+  "scripted_tracks": {
+    "expected": [
+      [
+        "Entry",
+        0
+      ],
+      [
+        "Entry",
+        1
+      ],
+      [
+        "Exit",
+        0
+      ],
+      [
+        "Entry",
+        2
+      ],
+      [
+        "Entry",
+        0
+      ]
+    ],
+    "observed": [
+      [
+        "Entry",
+        0
+      ],
+      [
+        "Entry",
+        1
+      ],
+      [
+        "Exit",
+        0
+      ],
+      [
+        "Entry",
+        2
+      ],
+      [
+        "Entry",
+        0
+      ]
+    ],
+    "exact_order": true
+  },
+  "warm_inference_720p": {
+    "frames": 40,
+    "p50_ms": 107.19,
+    "p95_ms": 230.11,
+    "fps": 7.49,
+    "cpu_seconds": 7.43,
+    "peak_process_MiB": 428.0
+  }
+}

@@ -1,0 +1,21 @@
+services:
+  gatewise:
+    build: .
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:3000:3000'
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - gatewise-data:/opt/gatewise/data
+      - ./recordings:/opt/gatewise/recordings:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=100m,mode=1777
+volumes:
+  gatewise-data:

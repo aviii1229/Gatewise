@@ -1,0 +1,9 @@
+.env
+data/
+recordings/*
+!recordings/.keep
+.venv/
+__pycache__/
+.*cache/
+*.db*
+*.key
