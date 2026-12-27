@@ -297,6 +297,19 @@ def source(value):
     return str(path)
 
 
+def usb_devices():
+    # Probe the same default capture backend as the live worker.
+    detected = []
+    for i in range(6):
+        cap = cv.VideoCapture(i)
+        try:
+            if cap.isOpened():
+                detected.append(i)
+        finally:
+            cap.release()
+    return detected
+
+
 class Monitor:
     def __init__(self, store):
         self.store = store
@@ -339,7 +352,9 @@ class Monitor:
             cap = None
             try:
                 src = source(value)
-                file = isinstance(src, str) and src.startswith("/")
+                file = isinstance(src, str) and not value.startswith(
+                    ("rtsp://", "rtsps://", "http://", "https://")
+                )
                 if isinstance(src, int) or file:
                     cap = cv.VideoCapture(src)
                 else:

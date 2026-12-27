@@ -1,5 +1,7 @@
 # Gatewise
 
+[Windows 10/11 x64 preview and installer build](windows/README.md) · [Desktop setup instructions](windows/Windows.txt)
+
 Gatewise is a local, single-entrance attendance and occupancy application. Two oppositely oriented cameras observe people crossing the same physical threshold. The server associates the two tracks, uses the front-facing view to match a temporary ID and stores visits in an encrypted, shift-scoped ledger.
 
 **Deployment status** — Working software for a supervised pilot. Calibrate and validate on authorized site footage before operational use. A recorded visit cannot prove physical presence. Never use the dashboard alone for an emergency headcount, payroll deductions, discipline or access denial.

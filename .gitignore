@@ -7,3 +7,4 @@ __pycache__/
 .*cache/
 *.db*
 *.key
+Gatewise-Setup-*.exe

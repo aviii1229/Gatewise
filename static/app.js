@@ -414,7 +414,7 @@ async function settings(cameras) {
       "number",
       `min="${min}" max="${max}" step="${step}" required`,
     );
-  const cameraBody = `<small>${data.demo ? "Demo mode isolates real streams. Adjust the reference boundaries below." : "Use a USB index, RTSP or HTTP URL, or filename in recordings/. Leave both blank to disable. Stored sources are masked."}</small><div class="two forms">${c.cameras
+  const cameraBody = `<small>${data.demo ? "Demo mode isolates real streams. Adjust the reference boundaries below." : "Use a USB index, RTSP or HTTP URL, or filename in recordings/. Leave both blank to disable. Stored sources are masked."}</small>${data.demo ? "" : btn("scan", "Scan USB cameras", "secondary tiny") + '<small id="usbResults"></small>'}<div class="two forms">${c.cameras
     .map(
       (cam, i) =>
         `<div class="stack"><h3>Camera 0${i + 1} · ${i ? "Exit" : "Entry"}</h3>${feed(i)}${data.demo ? "" : input("Source", "src" + i, cam.source, "password", 'autocomplete="off"')}${select(
@@ -502,6 +502,17 @@ async function go(target) {
     return;
   }
   switch (name) {
+    case "scan": {
+      const output = $("#usbResults");
+      output.textContent = "Checking camera indices 0–5…";
+      const ids = await api("cameras/scan", {});
+      output.textContent = ids.length
+        ? "Available USB indices: " +
+          ids.join(", ") +
+          ". Enter one distinct number in each source field."
+        : "No available devices. Check camera permissions and close other camera apps.";
+      return;
+    }
     case "simulate":
       return replay();
     case "close":

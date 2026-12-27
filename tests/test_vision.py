@@ -83,3 +83,21 @@ def test_ambiguity():
         vision.Passage(cam, "Entry", t, 0.4) for cam, t in [(0, 0), (1, 0.1), (1, 0.2)]
     ]
     assert all(p.problem for p in pair.flush(5, 2))
+
+
+def test_usb_scan_releases_devices(monkeypatch):
+    released = []
+
+    class Device:
+        def __init__(self, index):
+            self.index = index
+
+        def isOpened(self):
+            return self.index in (1, 4)
+
+        def release(self):
+            released.append(self.index)
+
+    monkeypatch.setattr(vision.cv, "VideoCapture", Device)
+    assert vision.usb_devices() == [1, 4]
+    assert released == list(range(6))

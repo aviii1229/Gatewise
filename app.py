@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 import delivery
 import reporting
 from ledger import BASE, Store
-from vision import Monitor, source
+from vision import Monitor, source, usb_devices
 
 load_dotenv(BASE / ".env")
 os.umask(0o077)
@@ -512,3 +512,21 @@ def simulate():
     from simulation import simulate
 
     return simulate()
+
+
+scan_lock = threading.Lock()
+
+
+@app.post("/api/cameras/scan")
+def scan():
+    if DEMO or os.getenv("NOTICE_ACCEPTED") != "yes":
+        raise HTTPException(
+            403, "USB discovery requires live mode and site notice review."
+        )
+    with scan_lock:
+        with db.lock:
+            if any(cam["source"] for cam in db.cfg()["cameras"]):
+                raise ValueError(
+                    "Clear and save both sources before scanning to avoid interrupting monitoring."
+                )
+        return usb_devices()

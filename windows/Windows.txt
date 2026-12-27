@@ -1,0 +1,27 @@
+Gatewise for Windows 10/11 x64 - preview build
+
+Run Setup as your normal user. Check "Start monitoring in background at sign-in" if desired.
+Launch Gatewise from the desktop. The local dashboard opens in your default browser at
+http://127.0.0.1:8765/ . Use current Edge or Chrome. Demo mode uses synthetic data only.
+
+To enable real cameras
+1. Review the privacy and installation guidance in ADMIN.md. Provide appropriate notice,
+   consent and an alternate route. Use a dedicated, trusted Windows account and encrypted disk.
+2. Choose Start > Gatewise > Set up live mode. Confirm the site review and set both
+   passwords (14+ characters each). Keep a secure recovery copy of .env outside this PC.
+3. Sign in as admin. In Cameras > Configure cameras, scan USB devices before saving
+   sources. Windows Settings > Privacy & security > Camera must allow desktop apps.
+   A scan briefly opens indices 0 through 5. Close other camera apps first.
+4. Enter two different USB indices, two network stream URLs, or recordings from the
+   recordings folder. Adjust both lines and directions to observe the same crossing.
+   Verify entries and exits with a supervised walk test before relying on any counts.
+
+Closing the browser leaves monitoring active. Use Start > Gatewise > Stop Gatewise
+before moving the computer or editing .env. Sleep, reboot and sign-out interrupt capture.
+Use Windows Startup Apps to disable automatic launch. It runs after sign-in only.
+The listener is local. External report links require a separate trusted HTTPS proxy.
+
+Files are under %LOCALAPPDATA%\Programs\Gatewise. The uninstaller keeps credentials,
+recordings and encrypted databases for recovery. Securely dispose of them according
+to site policy. Windows N editions may need the Microsoft Media Feature Pack.
+If startup fails, see startup-error.txt and check for another app using port 8765.
