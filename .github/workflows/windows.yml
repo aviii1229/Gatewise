@@ -1,0 +1,33 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/windows.yml'
+      - 'windows/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - shell: pwsh
+        run: |
+          if (!(Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe')) {
+            choco install nsis -y --no-progress
+          }
+          $env:Path += ';C:\Program Files (x86)\NSIS'
+          python windows/build.py
+      - shell: pwsh
+        run: ./windows/verify.ps1 -Installer (Resolve-Path ./Gatewise-Setup-x64.exe)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gatewise-Windows-x64
+          path: Gatewise-Setup-x64.exe
